@@ -18,4 +18,5 @@ public interface IPersonService
     Task<int> Size();
     Task<Person?> GetPerson(int id);
     Task DeletePerson(int id);
+    Task<Person?> GetPersonByPhone(string prefix, string number);
 }

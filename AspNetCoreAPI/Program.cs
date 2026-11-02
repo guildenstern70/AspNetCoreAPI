@@ -10,6 +10,7 @@ using AspNetCoreAPI.Components;
 using AspNetCoreAPI.Models;
 using AspNetCoreAPI.Services;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,9 +20,13 @@ builder.Services.AddRazorComponents()
 
 // Add services to the container.
 builder.Services.AddScoped<IPersonService, PersonService>();
+builder.Services.AddScoped<IPhoneService, PhoneService>();
 
 // Add controllers
 builder.Services.AddControllers();
+
+// RFC 9457 problem details for error responses
+builder.Services.AddProblemDetails();
 
 // OpenAPI Service
 builder.Services.AddOpenApi();
@@ -34,7 +39,8 @@ builder.Services.AddHealthChecks();
 
 // Entity Framework
 builder.Services.AddDbContext<DataContext>(options =>
-    options.UseSqlite("Data Source=aspnetcoreapi.db"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.")));
 
 var app = builder.Build();
 
@@ -48,16 +54,9 @@ using (var scope = app.Services.CreateScope())
 // Anti-forgery
 app.UseAntiforgery();
 
-// NSwag UI
-app.UseSwaggerUi(options =>
-{
-    options.DocumentTitle = "AspNet Core 10 API";
-    options.Path = "/openapi";
-    options.DocumentPath = "/openapi/v1.json";
-});
-
 // Routing and endpoints
 app.MapOpenApi();
+app.MapScalarApiReference(options => options.WithTitle("AspNet Core 10 API"));
 app.MapStaticAssets();
 app.MapControllers();
 app.MapRazorComponents<App>()

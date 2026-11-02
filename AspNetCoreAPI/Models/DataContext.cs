@@ -13,6 +13,7 @@ namespace AspNetCoreAPI.Models;
 public class DataContext(DbContextOptions<DataContext> options) : DbContext(options)
 {
     public DbSet<Person> Persons { get; set; } = null!;
+    public DbSet<Phone> Phones { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

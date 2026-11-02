@@ -15,4 +15,5 @@ public class Person
     public string? Surname { get; init; }
     public int Age { get; init; }
     public string? SerialNumber { get; init; }
+    public List<Phone> Phones { get; init; } = [];
 }

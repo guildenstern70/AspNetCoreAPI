@@ -6,6 +6,7 @@
  *
  */
 
+using AspNetCoreAPI.Dto;
 using AspNetCoreAPI.Models;
 using AspNetCoreAPI.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -24,11 +25,11 @@ public class PersonController(
     /// </summary>
     /// <returns>A JSON list of persons</returns>
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Person>>> Get()
+    public async Task<ActionResult<IEnumerable<PersonResponse>>> Get()
     {
         logger.LogInformation("GET api/person");
         var result = await personService.GetAll();
-        return Ok(result);
+        return Ok(result.Select(PersonResponse.From));
     }
 
     /// <summary>
@@ -44,12 +45,33 @@ public class PersonController(
     }
 
     /// <summary>
+    /// Get person by phone number
+    /// </summary>
+    /// <param name="prefix">International prefix, e.g. +39 (URL-encode the plus sign as %2B)</param>
+    /// <param name="number">Phone number</param>
+    /// <returns>A JSON representation of the person owning the phone</returns>
+    [HttpGet("byphone")]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<PersonResponse>> GetByPhone([FromQuery] string prefix, [FromQuery] string number)
+    {
+        logger.LogInformation("GET api/person/byphone?prefix={Prefix}&number={Number}", prefix, number);
+        var person = await personService.GetPersonByPhone(prefix, number);
+        if (person == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(PersonResponse.From(person));
+    }
+
+    /// <summary>
     /// Get person by ID
     /// </summary>
     /// <param name="id">Person ID</param>
     /// <returns>A JSON representation of the person</returns>
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<Person>> GetBySerial(int id)
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<PersonResponse>> GetBySerial(int id)
     {
         logger.LogInformation("GET api/person/{Id}", id);
         var person = await personService.GetPerson(id);
@@ -58,7 +80,7 @@ public class PersonController(
             return NotFound();
         }
 
-        return Ok(person);
+        return Ok(PersonResponse.From(person));
     }
 
     /// <summary>
@@ -66,6 +88,7 @@ public class PersonController(
     /// </summary>
     /// <param name="id">Person ID</param>
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteById(int id)
     {
         logger.LogInformation("DELETE api/person/{Id}", id);
@@ -76,14 +99,15 @@ public class PersonController(
     /// <summary>
     /// Create a new person
     /// </summary>
-    /// <param name="person">See Person object model</param>
+    /// <param name="person">See PersonRequest object model</param>
     /// <returns>The newly created person as a JSON document</returns>
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
-    public async Task<ActionResult<Person>> Create([FromBody] Person person)
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<PersonResponse>> Create([FromBody] PersonRequest person)
     {
         logger.LogInformation("POST api/person");
-        var createdPerson = await personService.AddPerson(person);
+        var createdPerson = PersonResponse.From(await personService.AddPerson(person.ToEntity()));
         return this.CreatedAtAction(
             nameof(this.GetBySerial), new
             {
@@ -95,17 +119,19 @@ public class PersonController(
     /// Modify person
     /// </summary>
     /// <param name="id">Person ID</param>
-    /// <param name="person">A JSON document containing all of the person attributes. See Person object model</param>
+    /// <param name="person">A JSON document containing all of the person attributes. See PersonRequest object model</param>
     /// <returns>The modified person JSON document</returns>
     [HttpPut("{id:int}")]
-    public async Task<IActionResult> Edit(int id, Person person)
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<PersonResponse>> Edit(int id, [FromBody] PersonRequest person)
     {
-        if (id != person.PersonId)
+        var modifiedPerson = await personService.EditPerson(person.ToEntity(id));
+        if (modifiedPerson == null)
         {
-            return BadRequest();
+            return NotFound();
         }
 
-        var modifiedPerson = await personService.EditPerson(person);
-        return Ok(modifiedPerson);
+        return Ok(PersonResponse.From(modifiedPerson));
     }
 }

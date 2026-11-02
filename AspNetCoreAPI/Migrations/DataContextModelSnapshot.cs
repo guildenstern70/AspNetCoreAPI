@@ -14,7 +14,7 @@ namespace AspNetCoreAPI.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
 
             modelBuilder.Entity("AspNetCoreAPI.Models.Person", b =>
                 {
@@ -70,7 +70,345 @@ namespace AspNetCoreAPI.Migrations
                             Name = "Mauro",
                             SerialNumber = "4",
                             Surname = "Sangiovanni"
+                        },
+                        new
+                        {
+                            PersonId = 1005,
+                            Age = 35,
+                            Name = "Chiara",
+                            SerialNumber = "5",
+                            Surname = "Bianchi"
+                        },
+                        new
+                        {
+                            PersonId = 1006,
+                            Age = 52,
+                            Name = "Luca",
+                            SerialNumber = "6",
+                            Surname = "Verdi"
+                        },
+                        new
+                        {
+                            PersonId = 1007,
+                            Age = 29,
+                            Name = "Sara",
+                            SerialNumber = "7",
+                            Surname = "Neri"
+                        },
+                        new
+                        {
+                            PersonId = 1008,
+                            Age = 38,
+                            Name = "Marco",
+                            SerialNumber = "8",
+                            Surname = "Ferrari"
+                        },
+                        new
+                        {
+                            PersonId = 1009,
+                            Age = 24,
+                            Name = "Giulia",
+                            SerialNumber = "9",
+                            Surname = "Romano"
+                        },
+                        new
+                        {
+                            PersonId = 1010,
+                            Age = 61,
+                            Name = "Paolo",
+                            SerialNumber = "10",
+                            Surname = "Colombo"
+                        },
+                        new
+                        {
+                            PersonId = 1011,
+                            Age = 33,
+                            Name = "Francesca",
+                            SerialNumber = "11",
+                            Surname = "Ricci"
+                        },
+                        new
+                        {
+                            PersonId = 1012,
+                            Age = 45,
+                            Name = "Davide",
+                            SerialNumber = "12",
+                            Surname = "Marino"
+                        },
+                        new
+                        {
+                            PersonId = 1013,
+                            Age = 31,
+                            Name = "Laura",
+                            SerialNumber = "13",
+                            Surname = "Greco"
+                        },
+                        new
+                        {
+                            PersonId = 1014,
+                            Age = 57,
+                            Name = "Stefano",
+                            SerialNumber = "14",
+                            Surname = "Bruno"
+                        },
+                        new
+                        {
+                            PersonId = 1015,
+                            Age = 26,
+                            Name = "Anna",
+                            SerialNumber = "15",
+                            Surname = "Gallo"
                         });
+                });
+
+            modelBuilder.Entity("AspNetCoreAPI.Models.Phone", b =>
+                {
+                    b.Property<int>("PhoneId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PersonId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Prefix")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("PhoneId");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("Phones");
+
+                    b.HasData(
+                        new
+                        {
+                            PhoneId = 1,
+                            Number = "3300000000",
+                            PersonId = 1001,
+                            Prefix = "+39"
+                        },
+                        new
+                        {
+                            PhoneId = 2,
+                            Number = "3307654321",
+                            PersonId = 1001,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 3,
+                            Number = "3301111111",
+                            PersonId = 1002,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 4,
+                            Number = "3308765432",
+                            PersonId = 1002,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 5,
+                            Number = "3302222222",
+                            PersonId = 1003,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 6,
+                            Number = "3309876543",
+                            PersonId = 1003,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 7,
+                            Number = "3303333333",
+                            PersonId = 1004,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 8,
+                            Number = "3310987654",
+                            PersonId = 1004,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 9,
+                            Number = "3304444444",
+                            PersonId = 1005,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 10,
+                            Number = "3312098765",
+                            PersonId = 1005,
+                            Prefix = "+39"
+                        },
+                        new
+                        {
+                            PhoneId = 11,
+                            Number = "3305555555",
+                            PersonId = 1006,
+                            Prefix = "+39"
+                        },
+                        new
+                        {
+                            PhoneId = 12,
+                            Number = "3313209876",
+                            PersonId = 1006,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 13,
+                            Number = "3306666666",
+                            PersonId = 1007,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 14,
+                            Number = "3314320987",
+                            PersonId = 1007,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 15,
+                            Number = "3307777777",
+                            PersonId = 1008,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 16,
+                            Number = "3315432098",
+                            PersonId = 1008,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 17,
+                            Number = "3308888888",
+                            PersonId = 1009,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 18,
+                            Number = "3316543209",
+                            PersonId = 1009,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 19,
+                            Number = "3309999999",
+                            PersonId = 1010,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 20,
+                            Number = "3317654320",
+                            PersonId = 1010,
+                            Prefix = "+39"
+                        },
+                        new
+                        {
+                            PhoneId = 21,
+                            Number = "3311111110",
+                            PersonId = 1011,
+                            Prefix = "+39"
+                        },
+                        new
+                        {
+                            PhoneId = 22,
+                            Number = "3318765431",
+                            PersonId = 1011,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 23,
+                            Number = "3312222221",
+                            PersonId = 1012,
+                            Prefix = "+44"
+                        },
+                        new
+                        {
+                            PhoneId = 24,
+                            Number = "3319876542",
+                            PersonId = 1012,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 25,
+                            Number = "3313333332",
+                            PersonId = 1013,
+                            Prefix = "+1"
+                        },
+                        new
+                        {
+                            PhoneId = 26,
+                            Number = "3320987653",
+                            PersonId = 1013,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 27,
+                            Number = "3314444443",
+                            PersonId = 1014,
+                            Prefix = "+33"
+                        },
+                        new
+                        {
+                            PhoneId = 28,
+                            Number = "3322098764",
+                            PersonId = 1014,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 29,
+                            Number = "3315555554",
+                            PersonId = 1015,
+                            Prefix = "+49"
+                        },
+                        new
+                        {
+                            PhoneId = 30,
+                            Number = "3323209875",
+                            PersonId = 1015,
+                            Prefix = "+39"
+                        });
+                });
+
+            modelBuilder.Entity("AspNetCoreAPI.Models.Phone", b =>
+                {
+                    b.HasOne("AspNetCoreAPI.Models.Person", null)
+                        .WithMany("Phones")
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AspNetCoreAPI.Models.Person", b =>
+                {
+                    b.Navigation("Phones");
                 });
 #pragma warning restore 612, 618
         }

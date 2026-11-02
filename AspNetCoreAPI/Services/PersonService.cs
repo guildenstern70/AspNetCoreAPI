@@ -18,7 +18,7 @@ public class PersonService(
     public Task<List<Person>> GetAll()
     {
         logger.LogInformation("Getting all persons from DB");
-        return dbContext.Persons.ToListAsync();
+        return dbContext.Persons.Include(p => p.Phones).ToListAsync();
     }
 
     public async Task<Person> AddPerson(Person p)
@@ -72,6 +72,14 @@ public class PersonService(
 
     public async Task<Person?> GetPerson(int id)
     {
-        return await dbContext.Persons.FindAsync(id);
+        return await dbContext.Persons.Include(p => p.Phones).FirstOrDefaultAsync(p => p.PersonId == id);
+    }
+
+    public async Task<Person?> GetPersonByPhone(string prefix, string number)
+    {
+        logger.LogInformation("Looking for person with phone {Prefix} {Number}", prefix, number);
+        return await dbContext.Persons
+            .Include(p => p.Phones)
+            .FirstOrDefaultAsync(p => p.Phones.Any(ph => ph.Prefix == prefix && ph.Number == number));
     }
 }
