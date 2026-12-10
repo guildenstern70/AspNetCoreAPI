@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /app
 
 # copy csproj and restore as distinct layers
@@ -12,7 +12,7 @@ COPY AspNetCoreAPI/. ./AspNetCoreAPI/
 WORKDIR /app/AspNetCoreAPI
 RUN dotnet publish -c Release -o out --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/AspNetCoreAPI/out ./
 ENV ASPNETCORE_URLS="http://0.0.0.0:3000"

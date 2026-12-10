@@ -7,7 +7,6 @@
  */
 
 using AspNetCoreAPI.Dto;
-using AspNetCoreAPI.Models;
 using AspNetCoreAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 

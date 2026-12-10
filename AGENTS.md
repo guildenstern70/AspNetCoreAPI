@@ -4,7 +4,7 @@ Guidelines for AI agents working in this repository.
 
 ## Project snapshot
 
-- Stack: ASP.NET Core `net10.0`, C# `LangVersion 14`, Entity Framework Core, SQLite.
+- Stack: ASP.NET Core `net11.0`, C# `LangVersion 15`, Entity Framework Core, SQLite.
 - Main app: `AspNetCoreAPI/`
 - Test project: `AspNetCoreAPI.Test/`
 - Entry point: `AspNetCoreAPI/Program.cs`
